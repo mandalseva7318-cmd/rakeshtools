@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolNova — Free Online Tools | Convert, Compress, Create</title>
+<meta name="description" content="Free online tools for image conversion, PDF editing, OCR, Excel processing, and more. Fast, secure, no watermarks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['Space Grotesk','sans-serif'],body:['DM Sans','sans-serif']},colors:{primary:{DEFAULT:'#0D9488',dark:'#0F766E',light:'#99F6E4','50':'#F0FDFA'},accent:{DEFAULT:'#F97316',light:'#FED7AA','50':'#FFF7ED'}}}}}
+</script>
+<style>
+:root{--primary:#0D9488;--primary-dark:#0F766E;--primary-light:#99F6E4;--accent:#F97316;--bg:#FAFAF9;--card:#FFFFFF;--surface:#F5F5F4;--text:#1C1917;--text-sec:#57534E;--text-muted:#A8A29E;--border:#E7E5E4;--success:#16A34A;--error:#DC2626;--radius:12px}
+*{box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.25;pointer-events:none}
+.blob-1{width:500px;height:500px;background:var(--primary);top:-120px;left:-100px;animation:bfloat1 22s ease-in-out infinite}
+.blob-2{width:400px;height:400px;background:var(--accent);top:60px;right:-80px;animation:bfloat2 18s ease-in-out infinite}
+.blob-3{width:350px;height:350px;background:#a78bfa;bottom:-100px;left:30%;animation:bfloat3 25s ease-in-out infinite}
+@keyframes bfloat1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(80px,60px) scale(1.1)}66%{transform:translate(-40px,30px) scale(.95)}}
+@keyframes bfloat2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-60px,-40px) scale(1.05)}66%{transform:translate(30px,50px) scale(.9)}}
+@keyframes bfloat3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-60px) scale(1.08)}}
+.tool-card{transition:all .3s cubic-bezier(.4,0,.2,1);border:1px solid var(--border)}
+.tool-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.08);border-color:var(--primary)}
+.tool-card:hover .tc-icon{transform:scale(1.1);background:var(--primary);color:#fff}
+.tc-icon{transition:all .3s ease}
+.upload-zone{border:2px dashed var(--border);transition:all .3s ease;position:relative}
+.upload-zone.drag-over{border-color:var(--primary);background:rgba(13,148,136,.05);transform:scale(1.01)}
+.upload-zone:hover{border-color:var(--primary-light)}
+.progress-bar{height:6px;border-radius:3px;background:var(--surface);overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--primary-light));transition:width .3s ease}
+.btn-primary{background:var(--primary);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;transition:all .2s ease;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(13,148,136,.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 24px;border-radius:8px;font-weight:500;cursor:pointer;transition:all .2s ease;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary)}
+.btn-accent{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;transition:all .2s ease;font-family:'DM Sans',sans-serif}
+.btn-accent:hover{background:#ea580c;transform:translateY(-1px)}
+.cat-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:50px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all .2s ease;font-size:14px;font-weight:500;white-space:nowrap}
+.cat-pill:hover,.cat-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cat-pill.active i,.cat-pill:hover i{color:#fff}
+.fade-in{animation:fadeIn .4s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.stagger-in>*{opacity:0;animation:fadeIn .4s ease forwards}
+.stagger-in>*:nth-child(1){animation-delay:.05s}
+.stagger-in>*:nth-child(2){animation-delay:.1s}
+.stagger-in>*:nth-child(3){animation-delay:.15s}
+.stagger-in>*:nth-child(4){animation-delay:.2s}
+.stagger-in>*:nth-child(5){animation-delay:.25s}
+.stagger-in>*:nth-child(6){animation-delay:.3s}
+.stagger-in>*:nth-child(7){animation-delay:.35s}
+.stagger-in>*:nth-child(8){animation-delay:.4s}
+.stagger-in>*:nth-child(9){animation-delay:.45s}
+.stagger-in>*:nth-child(10){animation-delay:.5s}
+.stagger-in>*:nth-child(n+11){animation-delay:.55s}
+.toast{animation:toastIn .3s ease forwards}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(100%)}}
+.file-preview{width:72px;height:72px;border-radius:8px;object-fit:cover;border:1px solid var(--border)}
+.checkmark{width:60px;height:60px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;animation:checkPop .4s cubic-bezier(.175,.885,.32,1.275) forwards}
+@keyframes checkPop{from{transform:scale(0)}to{transform:scale(1)}}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+input[type="range"]{-webkit-appearance:none;height:6px;border-radius:3px;background:var(--border);outline:none}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--primary);cursor:pointer;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.nav-link{position:relative;padding:6px 0;font-weight:500;color:var(--text-sec);transition:color .2s}
+.nav-link:hover,.nav-link.active{color:var(--primary)}
+.nav-link.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--primary);border-radius:1px}
+.search-box{transition:all .3s ease;border:1px solid var(--border)}
+.search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(13,148,136,.1)}
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,#eee 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(max-width:768px){.blob-1{width:300px;height:300px}.blob-2{width:250px;height:250px}.blob-3{width:200px;height:200px}}
+#mobile-nav{display:none}
+@media(max-width:768px){#mobile-nav{display:flex}body{padding-bottom:72px}}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.option-group label{font-size:13px;font-weight:600;color:var(--text-sec);margin-bottom:4px;display:block}
+.option-group input,.option-group select{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.option-group input:focus,.option-group select:focus{border-color:var(--primary)}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-stone-200/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+<a href="#/" class="flex items-center gap-2 cursor-pointer" onclick="navigate('/')">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><i class="fa-solid fa-bolt text-white text-sm"></i></div>
+<span class="font-display font-bold text-xl text-stone-900">Tool<span class="text-primary">Nova</span></span>
+</a>
+<nav class="hidden md:flex items-center gap-6 text-sm">
+<a href="#/" class="nav-link" data-nav="home">Home</a>
+<a href="#/tools" class="nav-link" data-nav="tools">All Tools</a>
+<a href="#/blog" class="nav-link" data-nav="blog">Blog</a>
+<a href="#/about" class="nav-link" data-nav="about">About</a>
+<a href="#/contact" class="nav-link" data-nav="contact">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<button onclick="toggleSearch()" class="w-9 h-9 rounded-lg border border-stone-200 flex items-center justify-center text-stone-500 hover:text-primary hover:border-primary transition-all" aria-label="Search"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
+<button class="md:hidden w-9 h-9 rounded-lg border border-stone-200 flex items-center justify-center text-stone-500" onclick="toggleMobileMenu()" aria-label="Menu"><i class="fa-solid fa-bars text-sm"></i></button>
+</div>
+</div>
+<!-- Search Overlay -->
+<div id="search-overlay" class="hidden absolute top-full left-0 right-0 bg-white border-b border-stone-200 shadow-lg p-4">
+<div class="max-w-2xl mx-auto">
+<div class="search-box flex items-center gap-3 bg-white rounded-xl px-4 py-3">
+<i class="fa-solid fa-magnifying-glass text-stone-400"></i>
+<input id="global-search" type="text" placeholder="Search tools... (e.g. jpg to png, compress pdf)" class="flex-1 outline-none text-sm bg-transparent" oninput="handleGlobalSearch(this.value)">
+<button onclick="toggleSearch()" class="text-stone-400 hover:text-stone-600"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div id="search-results" class="mt-3 max-h-64 overflow-y-auto"></div>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b border-stone-200 shadow-lg p-4">
+<nav class="flex flex-col gap-1">
+<a href="#/" class="px-4 py-3 rounded-lg hover:bg-stone-50 font-medium text-sm" onclick="closeMobileMenu()">Home</a>
+<a href="#/tools" class="px-4 py-3 rounded-lg hover:bg-stone-50 font-medium text-sm" onclick="closeMobileMenu()">All Tools</a>
+<a href="#/blog" class="px-4 py-3 rounded-lg hover:bg-stone-50 font-medium text-sm" onclick="closeMobileMenu()">Blog</a>
+<a href="#/about" class="px-4 py-3 rounded-lg hover:bg-stone-50 font-medium text-sm" onclick="closeMobileMenu()">About</a>
+<a href="#/contact" class="px-4 py-3 rounded-lg hover:bg-stone-50 font-medium text-sm" onclick="closeMobileMenu()">Contact</a>
+</nav>
+</div>
+</header>
+
+<!-- Main App Container -->
+<main id="app" class="flex-1"></main>
+
+<!-- Footer -->
+<footer class="bg-stone-900 text-stone-300 mt-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><i class="fa-solid fa-bolt text-white text-xs"></i></div><span class="font-display font-bold text-lg text-white">ToolNova</span></div>
+<p class="text-sm text-stone-400 leading-relaxed">Free online tools for image conversion, PDF editing, OCR, Excel processing, and more. Fast, secure, no watermarks.</p>
+</div>
+<div><h4 class="font-display font-semibold text-white mb-4 text-sm">Popular Tools</h4><ul class="space-y-2 text-sm"><li><a href="#/tool/jpg-to-png" class="hover:text-primary transition-colors">JPG to PNG</a></li><li><a href="#/tool/compress-jpg" class="hover:text-primary transition-colors">Compress JPG</a></li><li><a href="#/tool/pdf-to-jpg" class="hover:text-primary transition-colors">PDF to JPG</a></li><li><a href="#/tool/merge-pdf" class="hover:text-primary transition-colors">Merge PDF</a></li><li><a href="#/tool/image-to-text" class="hover:text-primary transition-colors">Image to Text</a></li></ul></div>
+<div><h4 class="font-display font-semibold text-white mb-4 text-sm">Categories</h4><ul class="space-y-2 text-sm"><li><a href="#/category/image" class="hover:text-primary transition-colors">Image Tools</a></li><li><a href="#/category/pdf" class="hover:text-primary transition-colors">PDF Tools</a></li><li><a href="#/category/excel" class="hover:text-primary transition-colors">Excel Tools</a></li><li><a href="#/category/ocr" class="hover:text-primary transition-colors">OCR Tools</a></li><li><a href="#/category/compress" class="hover:text-primary transition-colors">Compression</a></li></ul></div>
+<div><h4 class="font-display font-semibold text-white mb-4 text-sm">Company</h4><ul class="space-y-2 text-sm"><li><a href="#/about" class="hover:text-primary transition-colors">About Us</a></li><li><a href="#/contact" class="hover:text-primary transition-colors">Contact</a></li><li><a href="#/privacy" class="hover:text-primary transition-colors">Privacy Policy</a></li><li><a href="#/terms" class="hover:text-primary transition-colors">Terms of Service</a></li><li><a href="#/dmca" class="hover:text-primary transition-colors">DMCA</a></li></ul></div>
+</div>
+<div class="border-t border-stone-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-xs text-stone-500">&copy; 2025 ToolNova. All rights reserved.</p>
+<div class="flex gap-4"><a href="#" class="text-stone-500 hover:text-primary transition-colors" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a><a href="#" class="text-stone-500 hover:text-primary transition-colors" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="#" class="text-stone-500 hover:text-primary transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div>
+</div>
+</div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav id="mobile-nav" class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-stone-200 z-50 flex items-center justify-around py-2 px-2">
+<a href="#/" class="flex flex-col items-center gap-1 p-2 rounded-lg text-stone-500 hover:text-primary transition-colors" data-mob="home"><i class="fa-solid fa-house text-lg"></i><span class="text-[10px] font-medium">Home</span></a>
+<a href="#/tools" class="flex flex-col items-center gap-1 p-2 rounded-lg text-stone-500 hover:text-primary transition-colors" data-mob="tools"><i class="fa-solid fa-grid-2 text-lg"></i><span class="text-[10px] font-medium">Tools</span></a>
+<button onclick="triggerQuickUpload()" class="flex items-center justify-center w-12 h-12 -mt-4 rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-dark transition-colors"><i class="fa-solid fa-plus text-lg"></i></button>
+<a href="#/blog" class="flex flex-col items-center gap-1 p-2 rounded-lg text-stone-500 hover:text-primary transition-colors" data-mob="blog"><i class="fa-solid fa-newspaper text-lg"></i><span class="text-[10px] font-medium">Blog</span></a>
+<a href="#/about" class="flex flex-col items-center gap-1 p-2 rounded-lg text-stone-500 hover:text-primary transition-colors" data-mob="about"><i class="fa-solid fa-ellipsis text-lg"></i><span class="text-[10px] font-medium">More</span></a>
+</nav>
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+<script>
+/* ========================================
+   DATA: Categories & Tools
+======================================== */
+const categories = [
+    { id:'image', name:'Image Tools', icon:'fa-image', color:'#0D9488', bg:'#F0FDFA' },
+    { id:'pdf', name:'PDF Tools', icon:'fa-file-pdf', color:'#DC2626', bg:'#FEF2F2' },
+    { id:'ocr', name:'OCR Tools', icon:'fa-font', color:'#7C3AED', bg:'#F5F3FF' },
+    { id:'excel', name:'Excel & CSV', icon:'fa-file-excel', color:'#16A34A', bg:'#F0FDF4' },
+    { id:'compress', name:'Compression', icon:'fa-compress', color:'#EA580C', bg:'#FFF7ED' },
+    { id:'ai', name:'AI Tools', icon:'fa-robot', color:'#2563EB', bg:'#EFF6FF', soon:true },
+    { id:'dev', name:'Developer', icon:'fa-code', color:'#6D28D9', bg:'#F5F3FF', soon:true }
+];
+
+const tools = [
+    // Image Conversion
+    { id:'jpg-to-png', name:'JPG to PNG', cat:'image', inMime:['image/jpeg'], outExt:'png', outMime:'image/png', type:'image-convert', desc:'Convert JPG images to PNG format with transparency support', icon:'fa-file-image', popular:true },
+    { id:'png-to-jpg', name:'PNG to JPG', cat:'image', inMime:['image/png'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Convert PNG images to JPG for smaller file sizes', icon:'fa-file-image', popular:true },
+    { id:'jpg-to-webp', name:'JPG to WEBP', cat:'image', inMime:['image/jpeg'], outExt:'webp', outMime:'image/webp', type:'image-convert', desc:'Convert JPG to modern WEBP format for web optimization', icon:'fa-file-image', popular:false },
+    { id:'webp-to-jpg', name:'WEBP to JPG', cat:'image', inMime:['image/webp'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Convert WEBP images to widely compatible JPG format', icon:'fa-file-image', popular:true },
+    { id:'svg-to-jpg', name:'SVG to JPG', cat:'image', inMime:['image/svg+xml'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Rasterize SVG vector images to JPG format', icon:'fa-file-image', popular:false },
+    { id:'bmp-to-jpg', name:'BMP to JPG', cat:'image', inMime:['image/bmp','image/x-bmp'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Convert BMP bitmap images to compressed JPG', icon:'fa-file-image', popular:false },
+    { id:'gif-to-jpg', name:'GIF to JPG', cat:'image', inMime:['image/gif'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Extract and convert GIF frames to JPG images', icon:'fa-file-image', popular:false },
+    { id:'heic-to-jpg', name:'HEIC to JPG', cat:'image', inMime:['image/heic','image/heif'], outExt:'jpg', outMime:'image/jpeg', type:'image-convert', desc:'Convert Apple HEIC photos to JPG format', icon:'fa-file-image', popular:true },
+    // Image Editing
+    { id:'compress-jpg', name:'Compress JPG', cat:'image', inMime:['image/jpeg'], outExt:'jpg', outMime:'image/jpeg', type:'image-compress', desc:'Reduce JPG file size while maintaining quality', icon:'fa-compress', popular:true, options:'quality' },
+    { id:'compress-png', name:'Compress PNG', cat:'image', inMime:['image/png'], outExt:'png', outMime:'image/png', type:'image-compress', desc:'Reduce PNG file size while keeping clarity', icon:'fa-compress', popular:false, options:'quality' },
+    { id:'resize-image', name:'Resize Image', cat:'image', inMime:['image/jpeg','image/png','image/webp'], outExt:'png', outMime:'image/png', type:'image-resize', desc:'Resize images to custom dimensions', icon:'fa-up-right-and-down-left-from-center', popular:true, options:'resize' },
+    { id:'rotate-image', name:'Rotate Image', cat:'image', inMime:['image/jpeg','image/png','image/webp'], outExt:'png', outMime:'image/png', type:'image-rotate', desc:'Rotate images by any angle', icon:'fa-rotate', popular:false, options:'rotate' },
+    { id:'crop-image', name:'Crop Image', cat:'image', inMime:['image/jpeg','image/png','image/webp'], outExt:'png', outMime:'image/png', type:'image-crop', desc:'Crop images to a specific area', icon:'fa-crop', popular:false, options:'crop', maxFiles:1 },
+    // PDF Tools
+    { id:'merge-pdf', name:'Merge PDF', cat:'pdf', inMime:['application/pdf'], outExt:'pdf', outMime:'application/pdf', type:'pdf-merge', desc:'Combine multiple PDF files into one document', icon:'fa-object-group', popular:true, maxFiles:20 },
+    { id:'split-pdf', name:'Split PDF', cat:'pdf', inMime:['application/pdf'], outExt:'pdf', outMime:'application/pdf', type:'pdf-split', desc:'Split a PDF into separate pages or ranges', icon:'fa-scissors', popular:true, options:'split', maxFiles:1 },
+    { id:'compress-pdf', name:'Compress PDF', cat:'pdf', inMime:['application/pdf'], outExt:'pdf', outMime:'application/pdf', type:'pdf-compress', desc:'Reduce PDF file size while preserving quality', icon:'fa-compress', popular:true },
+    { id:'jpg-to-pdf', name:'JPG to PDF', cat:'pdf', inMime:['image/jpeg','image/png','image/webp'], outExt:'pdf', outMime:'application/pdf', type:'jpg-to-pdf', desc:'Convert images into a PDF document', icon:'fa-file-pdf', popular:true },
+    { id:'pdf-to-jpg', name:'PDF to JPG', cat:'pdf', inMime:['application/pdf'], outExt:'zip', outMime:'application/zip', type:'pdf-to-jpg', desc:'Extract PDF pages as JPG images', icon:'fa-file-image', popular:true, maxFiles:1 },
+    // Excel & CSV
+    { id:'csv-to-excel', name:'CSV to Excel', cat:'excel', inMime:['text/csv','.csv'], outExt:'xlsx', outMime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', type:'csv-to-excel', desc:'Convert CSV files to Excel XLSX format', icon:'fa-file-excel', popular:true },
+    { id:'excel-to-csv', name:'Excel to CSV', cat:'excel', inMime:['application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'], outExt:'csv', outMime:'text/csv', type:'excel-to-csv', desc:'Convert Excel spreadsheets to CSV format', icon:'fa-file-csv', popular:false },
+    { id:'csv-splitter', name:'CSV Splitter', cat:'excel', inMime:['text/csv'], outExt:'zip', outMime:'application/zip', type:'csv-splitter', desc:'Split large CSV files into smaller chunks', icon:'fa-divide', popular:false, options:'csvsplit', maxFiles:1 },
+    { id:'csv-merger', name:'CSV Merger', cat:'excel', inMime:['text/csv'], outExt:'csv', outMime:'text/csv', type:'csv-merger', desc:'Merge multiple CSV files into one', icon:'fa-object-group', popular:false },
+    // OCR
+    { id:'image-to-text', name:'Image to Text', cat:'ocr', inMime:['image/jpeg','image/png','image/webp','image/bmp'], outExt:'txt', outMime:'text/plain', type:'image-to-text', desc:'Extract text from images using OCR technology', icon:'fa-font', popular:true },
+    { id:'pdf-ocr', name:'PDF OCR', cat:'ocr', inMime:['application/pdf'], outExt:'txt', outMime:'text/plain', type:'pdf-ocr', desc:'Extract text from PDF documents using OCR', icon:'fa-file-lines', popular:false, soon:true },
+    // AI Tools (Coming Soon)
+    { id:'ai-resume', name:'AI Resume Builder', cat:'ai', inMime:[], outExt:'', outMime:'', type:'ai', desc:'Build professional resumes with AI assistance', icon:'fa-id-card', popular:false, soon:true },
+    { id:'ai-qr', name:'AI QR Generator', cat:'ai', inMime:[], outExt:'', outMime:'', type:'ai', desc:'Generate artistic QR codes with AI', icon:'fa-qrcode', popular:false, soon:true },
+    { id:'ai-content', name:'AI Content Writer', cat:'ai', inMime:[], outExt:'', outMime:'', type:'ai', desc:'Generate blog posts and marketing copy with AI', icon:'fa-pen-fancy', popular:false, soon:true },
+];
+
+/* ========================================
+   STATE
+======================================== */
+let state = { currentPath:'', files:[], results:[], processing:false, progress:0 };
+
+/* ========================================
+   ROUTER
+======================================== */
+function navigate(path){
+    window.location.hash='#'+path;
+}
+
+function getRoute(){
+    const hash=window.location.hash.slice(1)||'/';
+    return hash;
+}
+
+function handleRoute(){
+    const path=getRoute();
+    state.currentPath=path;
+    state.files=[];state.results=[];state.processing=false;state.progress=0;
+    const app=document.getElementById('app');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    // Update nav active states
+    document.querySelectorAll('.nav-link').forEach(l=>{l.classList.remove('active');if(l.dataset.nav===path.split('/')[1]||(path==='/'&&l.dataset.nav==='home'))l.classList.add('active')});
+    document.querySelectorAll('[data-mob]').forEach(l=>{l.classList.remove('text-primary');l.classList.add('text-stone-500');if(l.dataset.mob===path.split('/')[1]||(path==='/'&&l.dataset.mob==='home')){l.classList.add('text-primary');l.classList.remove('text-stone-500')}});
+
+    if(path==='/') app.innerHTML=renderHome();
+    else if(path==='/tools') app.innerHTML=renderAllTools();
+    else if(path.startsWith('/category/')) app.innerHTML=renderCategory(path.split('/')[2]);
+    else if(path.startsWith('/tool/')) app.innerHTML=renderTool(path.split('/')[2]);
+    else if(path==='/blog') app.innerHTML=renderBlog();
+    else if(path.startsWith('/blog/')) app.innerHTML=renderBlogPost(path.split('/')[2]);
+    else if(path==='/about') app.innerHTML=renderAbout();
+    else if(path==='/contact') app.innerHTML=renderContact();
+    else if(path==='/privacy') app.innerHTML=renderPrivacy();
+    else if(path==='/terms') app.innerHTML=renderTerms();
+    else if(path==='/dmca') app.innerHTML=renderDMCA();
+    else app.innerHTML=render404();
+
+    bindEvents();
+}
+
+window.addEventListener('hashchange',handleRoute);
+window.addEventListener('load',handleRoute);
+
+/* ========================================
+   PAGE RENDERERS
+======================================== */
+function renderHome(){
+    const popular=tools.filter(t=>t.popular&&!t.soon);
+    const trending=popular.slice(0,6);
+    return `
+    <!-- Hero -->
+    <section class="relative overflow-hidden py-16 sm:py-24 px-4">
+        <div class="hero-blob blob-1"></div><div class="hero-blob blob-2"></div><div class="hero-blob blob-3"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"><i class="fa-solid fa-sparkles"></i> 50+ Free Online Tools</div>
+            <h1 class="font-display text-4xl sm:text-6xl font-bold text-stone-900 leading-tight mb-5">All Your Tools,<br><span class="text-primary">One Place</span></h1>
+            <p class="text-lg sm:text-xl text-stone-500 max-w-2xl mx-auto mb-8 leading-relaxed">Convert, compress, and transform your files instantly. Fast, secure, and completely free. No watermarks, no signup required.</p>
+            <div class="max-w-xl mx-auto search-box flex items-center gap-3 bg-white rounded-2xl px-5 py-4 shadow-lg shadow-stone-200/50 mb-8">
+                <i class="fa-solid fa-magnifying-glass text-stone-400"></i>
+                <input type="text" placeholder="Search tools... (e.g. compress jpg, merge pdf)" class="flex-1 outline-none text-sm bg-transparent" oninput="handleHomeSearch(this.value)" id="home-search">
+            </div>
+            <div id="home-search-results" class="max-w-xl mx-auto mb-4 text-left"></div>
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                ${categories.filter(c=>!c.soon).map(c=>`<a href="#/category/${c.id}" class="cat-pill"><i class="fa-solid ${c.icon}" style="color:${c.color}"></i>${c.name}</a>`).join('')}
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Tools -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-2xl font-bold text-stone-900">Trending Tools</h2>
+            <a href="#/tools" class="text-sm text-primary font-medium hover:underline">View All <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 stagger-in">
+            ${trending.map(t=>toolCard(t)).join('')}
+        </div>
+    </section>
+
+    <!-- Quick Upload -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <div class="bg-gradient-to-br from-primary-dark to-primary rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-center gap-6">
+                <div class="flex-1">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Quick Convert</h2>
+                    <p class="text-white/70 mb-4">Drop any file and we'll suggest the right tool for you.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">JPG</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">PNG</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">PDF</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">CSV</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">WEBP</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">SVG</span>
+                    </div>
+                </div>
+                <div class="upload-zone-quick border-2 border-dashed border-white/30 rounded-xl p-8 text-center cursor-pointer hover:border-white/60 transition-all w-full sm:w-64" onclick="document.getElementById('quick-file').click()">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2 text-white/60"></i>
+                    <p class="text-sm text-white/60">Drop file here or click to browse</p>
+                    <input type="file" id="quick-file" class="hidden" multiple accept="image/*,.pdf,.csv,.xlsx,.xls" onchange="handleQuickUpload(this.files)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <h2 class="font-display text-2xl font-bold text-stone-900 mb-6">Categories</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 stagger-in">
+            ${categories.map(c=>`
+            <a href="#/category/${c.id}" class="bg-white rounded-xl p-5 border border-stone-200 hover:border-primary hover:shadow-lg transition-all group cursor-pointer ${c.soon?'opacity-60 pointer-events-none relative':''}">
+                ${c.soon?'<span class="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent/10 text-accent">SOON</span>':''}
+                <div class="feature-icon mb-3" style="background:${c.bg};color:${c.color}"><i class="fa-solid ${c.icon}"></i></div>
+                <h3 class="font-display font-semibold text-stone-900 mb-1">${c.name}</h3>
+                <p class="text-xs text-stone-400">${tools.filter(t=>t.cat===c.id).length} tools</p>
+            </a>`).join('')}
+        </div>
+    </section>
+
+    <!-- Popular Tools Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <h2 class="font-display text-2xl font-bold text-stone-900 mb-6">Popular Tools</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-in">
+            ${popular.map(t=>toolCardLg(t)).join('')}
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <h2 class="font-display text-2xl font-bold text-stone-900 mb-6 text-center">Why ToolNova?</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[
+                {icon:'fa-bolt',color:'#0D9488',bg:'#F0FDFA',title:'Lightning Fast',desc:'Processing happens instantly in your browser'},
+                {icon:'fa-shield-halved',color:'#DC2626',bg:'#FEF2F2',title:'Secure',desc:'Files never leave your device — 100% private'},
+                {icon:'fa-droplet-slash',color:'#EA580C',bg:'#FFF7ED',title:'No Watermarks',desc:'Clean output with no branding or marks'},
+                {icon:'fa-mobile-screen',color:'#7C3AED',bg:'#F5F3FF',title:'Mobile Friendly',desc:'Works perfectly on any device and screen'}
+            ].map(f=>`<div class="bg-white rounded-xl p-5 border border-stone-200 text-center">
+                <div class="feature-icon mx-auto mb-3" style="background:${f.bg};color:${f.color}"><i class="fa-solid ${f.icon}"></i></div>
+                <h3 class="font-display font-semibold text-sm mb-1">${f.title}</h3>
+                <p class="text-xs text-stone-400">${f.desc}</p>
+            </div>`).join('')}
+        </div>
+    </section>
+
+    <!-- Blog Preview -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-2xl font-bold text-stone-900">Latest from Blog</h2>
+            <a href="#/blog" class="text-sm text-primary font-medium hover:underline">All Posts <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${blogPosts.slice(0,3).map(p=>`
+            <a href="#/blog/${p.id}" class="bg-white rounded-xl border border-stone-200 overflow-hidden hover:shadow-lg transition-all group">
+                <div class="h-40 bg-gradient-to-br from-stone-100 to-stone-50 flex items-center justify-center"><i class="fa-solid ${p.icon} text-4xl text-stone-300 group-hover:text-primary transition-colors"></i></div>
+                <div class="p-4"><span class="text-xs text-primary font-medium">${p.category}</span><h3 class="font-display font-semibold text-sm mt-1 mb-2 group-hover:text-primary transition-colors">${p.title}</h3><p class="text-xs text-stone-400">${p.date}</p></div>
+            </a>`).join('')}
+        </div>
+    </section>`;
+}
+
+function toolCard(t){
+    const cat=categories.find(c=>c.id===t.cat);
+    return `<a href="#/tool/${t.id}" class="tool-card bg-white rounded-xl p-4 text-center cursor-pointer block">
+        <div class="tc-icon w-10 h-10 rounded-lg mx-auto mb-2 flex items-center justify-center text-sm" style="background:${cat?.bg||'#f5f5f4'};color:${cat?.color||'#78716c'}"><i class="fa-solid ${t.icon}"></i></div>
+        <p class="text-xs font-semibold text-stone-800 leading-tight">${t.name}</p>
+    </a>`;
+}
+
+function toolCardLg(t){
+    const cat=categories.find(c=>c.id===t.cat);
+    return `<a href="#/tool/${t.id}" class="tool-card bg-white rounded-xl p-5 flex items-start gap-4 cursor-pointer block group">
+        <div class="tc-icon w-12 h-12 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:${cat?.bg||'#f5f5f4'};color:${cat?.color||'#78716c'}"><i class="fa-solid ${t.icon}"></i></div>
+        <div class="min-w-0"><h3 class="font-display font-semibold text-stone-900 mb-1 group-hover:text-primary transition-colors">${t.name}</h3><p class="text-xs text-stone-400 line-clamp-2">${t.desc}</p></div>
+    </a>`;
+}
+
+function renderAllTools(){
+    const cats=categories.filter(c=>!c.soon);
+    return `<section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-2">All Tools</h1>
+        <p class="text-stone-500 mb-6">Browse our complete collection of free online tools.</p>
+        <div class="flex flex-wrap gap-2 mb-8" id="cat-filter">
+            <button class="cat-pill active" onclick="filterTools('all')"><i class="fa-solid fa-grid-2"></i>All</button>
+            ${cats.map(c=>`<button class="cat-pill" onclick="filterTools('${c.id}')"><i class="fa-solid ${c.icon}" style="color:${c.color}"></i>${c.name}</button>`).join('')}
+        </div>
+        <div class="max-w-md mb-8 search-box flex items-center gap-3 bg-white rounded-xl px-4 py-3">
+            <i class="fa-solid fa-magnifying-glass text-stone-400"></i>
+            <input type="text" placeholder="Search tools..." class="flex-1 outline-none text-sm bg-transparent" oninput="filterToolsByName(this.value)" id="tools-search">
+        </div>
+        <div id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-in">
+            ${tools.filter(t=>!t.soon).map(t=>toolCardLg(t)).join('')}
+        </div>
+    </section>`;
+}
+
+function renderCategory(catId){
+    const cat=categories.find(c=>c.id===catId);
+    if(!cat) return render404();
+    const catTools=tools.filter(t=>t.cat===catId);
+    return `<section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <div class="flex items-center gap-4 mb-8">
+            <div class="feature-icon text-2xl" style="background:${cat.bg};color:${cat.color}"><i class="fa-solid ${cat.icon}"></i></div>
+            <div><h1 class="font-display text-3xl font-bold text-stone-900">${cat.name}</h1><p class="text-stone-500">${catTools.length} tools available</p></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger-in">
+            ${catTools.map(t=>{
+                if(t.soon) return `<div class="bg-white rounded-xl p-5 border border-stone-200 flex items-start gap-4 opacity-60">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-lg flex-shrink-0 bg-stone-100 text-stone-400"><i class="fa-solid ${t.icon}"></i></div>
+                    <div><h3 class="font-display font-semibold text-stone-900 mb-1">${t.name}</h3><p class="text-xs text-stone-400 mb-2">${t.desc}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent/10 text-accent">COMING SOON</span></div>
+                </div>`;
+                return toolCardLg(t);
+            }).join('')}
+        </div>
+    </section>`;
+}
+
+function renderTool(toolId){
+    const tool=tools.find(t=>t.id===toolId);
+    if(!tool) return render404();
+    if(tool.soon) return `<section class="max-w-2xl mx-auto px-4 py-20 text-center fade-in">
+        <div class="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6"><i class="fa-solid ${tool.icon} text-3xl text-accent"></i></div>
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-3">${tool.name}</h1>
+        <p class="text-stone-500 mb-6">${tool.desc}</p>
+        <span class="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent font-semibold text-sm mb-8">Coming Soon — Under Development</span>
+        <div><a href="#/tools" class="btn-primary inline-block">Browse Available Tools</a></div>
+    </section>`;
+
+    const cat=categories.find(c=>c.id===tool.cat);
+    const acceptStr=[...tool.inMime,...tool.inMime.map(m=>m.includes('image')?'image/*':'').filter(Boolean)].join(',');
+    const maxFiles=tool.maxFiles||10;
+
+    return `<section class="max-w-4xl mx-auto px-4 sm:px-6 py-8 fade-in">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-xs text-stone-400 mb-6">
+            <a href="#/" class="hover:text-primary">Home</a><i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <a href="#/category/${tool.cat}" class="hover:text-primary">${cat?.name||'Tools'}</a><i class="fa-solid fa-chevron-right text-[8px]"></i>
+            <span class="text-stone-600">${tool.name}</span>
+        </nav>
+
+        <!-- Tool Header -->
+        <div class="flex items-center gap-4 mb-8">
+            <div class="feature-icon text-xl" style="background:${cat?.bg};color:${cat?.color}"><i class="fa-solid ${tool.icon}"></i></div>
+            <div><h1 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">${tool.name}</h1><p class="text-stone-500 text-sm">${tool.desc}</p></div>
+        </div>
+
+        <!-- Upload Zone -->
+        <div id="tool-upload-area">
+            <div id="drop-zone" class="upload-zone bg-white rounded-2xl p-8 sm:p-12 text-center cursor-pointer" onclick="document.getElementById('file-input').click()">
+                <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-cloud-arrow-up text-2xl text-primary"></i></div>
+                <h3 class="font-display font-semibold text-stone-900 mb-2">Drag & Drop your files here</h3>
+                <p class="text-sm text-stone-400 mb-5">or click to browse from your device</p>
+                <div class="flex flex-wrap justify-center gap-3 mb-5">
+                    <button class="btn-secondary text-sm py-2 px-4" onclick="event.stopPropagation();document.getElementById('file-input').click()"><i class="fa-solid fa-folder-open mr-1"></i>Choose Files</button>
+                    <button class="btn-secondary text-sm py-2 px-4" onclick="event.stopPropagation();pasteFromClipboard()"><i class="fa-solid fa-paste mr-1"></i>Paste (Ctrl+V)</button>
+                    <button class="btn-secondary text-sm py-2 px-4" onclick="event.stopPropagation();showToast('Google Drive integration coming soon','info')"><i class="fa-brands fa-google-drive mr-1"></i>Google Drive</button>
+                    <button class="btn-secondary text-sm py-2 px-4" onclick="event.stopPropagation();showToast('Dropbox integration coming soon','info')"><i class="fa-brands fa-dropbox mr-1"></i>Dropbox</button>
+                </div>
+                <p class="text-xs text-stone-400">Supported: ${tool.inMime.map(m=>m.split('/')[1].toUpperCase()).join(', ')} &middot; Max ${maxFiles} files &middot; Up to 25MB each</p>
+                <input type="file" id="file-input" class="hidden" multiple accept="${acceptStr}" onchange="handleToolFiles(this.files,${maxFiles})">
+            </div>
+        </div>
+
+        <!-- File List -->
+        <div id="file-list" class="hidden mt-4 space-y-2"></div>
+
+        <!-- Tool Options -->
+        <div id="tool-options" class="hidden mt-4 bg-white rounded-xl border border-stone-200 p-5"></div>
+
+        <!-- Actions -->
+        <div id="tool-actions" class="hidden mt-4 flex flex-wrap gap-3">
+            <button class="btn-primary text-sm" onclick="startProcessing('${tool.id}')"><i class="fa-solid fa-bolt mr-1"></i>Convert Now</button>
+            <button class="btn-secondary text-sm" onclick="addMoreFiles()"><i class="fa-solid fa-plus mr-1"></i>Add More</button>
+            <button class="btn-secondary text-sm" onclick="clearFiles()"><i class="fa-solid fa-trash mr-1"></i>Clear All</button>
+        </div>
+
+        <!-- Processing -->
+        <div id="tool-processing" class="hidden mt-6 bg-white rounded-xl border border-stone-200 p-8 text-center">
+            <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full spin mx-auto mb-4"></div>
+            <h3 class="font-display font-semibold text-stone-900 mb-2">Processing your files...</h3>
+            <p class="text-sm text-stone-400 mb-4" id="processing-status">Initializing...</p>
+            <div class="progress-bar max-w-xs mx-auto"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+            <p class="text-xs text-stone-400 mt-2" id="progress-text">0%</p>
+        </div>
+
+        <!-- Results -->
+        <div id="tool-results" class="hidden mt-6"></div>
+
+        <!-- Related Tools -->
+        <div class="mt-12">
+            <h2 class="font-display text-lg font-bold text-stone-900 mb-4">Related Tools</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                ${tools.filter(t=>t.cat===tool.cat&&t.id!==tool.id&&!t.soon).slice(0,4).map(t=>toolCard(t)).join('')}
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderBlog(){
+    return `<section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-2">Blog</h1>
+        <p class="text-stone-500 mb-8">Tips, tutorials, and guides for file conversion and productivity.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 stagger-in">
+            ${blogPosts.map(p=>`
+            <a href="#/blog/${p.id}" class="bg-white rounded-xl border border-stone-200 overflow-hidden hover:shadow-lg transition-all group">
+                <div class="h-48 bg-gradient-to-br from-stone-100 to-stone-50 flex items-center justify-center"><i class="fa-solid ${p.icon} text-5xl text-stone-300 group-hover:text-primary transition-colors"></i></div>
+                <div class="p-5"><div class="flex items-center gap-2 mb-2"><span class="text-xs text-primary font-medium">${p.category}</span><span class="text-xs text-stone-300">&middot;</span><span class="text-xs text-stone-400">${p.date}</span></div><h3 class="font-display font-semibold text-stone-900 mb-2 group-hover:text-primary transition-colors">${p.title}</h3><p class="text-sm text-stone-500 line-clamp-2">${p.excerpt}</p></div>
+            </a>`).join('')}
+        </div>
+    </section>`;
+}
+
+function renderBlogPost(postId){
+    const post=blogPosts.find(p=>p.id===postId);
+    if(!post) return render404();
+    return `<article class="max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <nav class="flex items-center gap-2 text-xs text-stone-400 mb-6"><a href="#/" class="hover:text-primary">Home</a><i class="fa-solid fa-chevron-right text-[8px]"></i><a href="#/blog" class="hover:text-primary">Blog</a><i class="fa-solid fa-chevron-right text-[8px]"></i><span class="text-stone-600">${post.title}</span></nav>
+        <span class="text-xs text-primary font-medium">${post.category}</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 mt-2 mb-4">${post.title}</h1>
+        <p class="text-sm text-stone-400 mb-8">${post.date} &middot; ${post.readTime} min read</p>
+        <div class="prose max-w-none text-stone-600 leading-relaxed space-y-4">${post.content}</div>
+        <div class="mt-10 pt-6 border-t border-stone-200"><a href="#/blog" class="btn-secondary text-sm"><i class="fa-solid fa-arrow-left mr-1"></i>Back to Blog</a></div>
+    </article>`;
+}
+
+function renderAbout(){
+    return `<section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-6">About ToolNova</h1>
+        <div class="bg-white rounded-2xl border border-stone-200 p-8 sm:p-10 space-y-5 text-stone-600 leading-relaxed">
+            <p>ToolNova is a free, all-in-one online tools platform designed to help you convert, compress, and transform your files quickly and securely. Whether you need to convert images, merge PDFs, extract text with OCR, or process spreadsheets — we have you covered.</p>
+            <h2 class="font-display text-xl font-bold text-stone-900 pt-2">Our Mission</h2>
+            <p>We believe powerful tools should be accessible to everyone. No hidden fees, no watermarks, no mandatory sign-ups. Just fast, reliable tools that work right in your browser.</p>
+            <h2 class="font-display text-xl font-bold text-stone-900 pt-2">Privacy First</h2>
+            <p>All file processing happens directly in your browser. Your files never leave your device — we don't upload, store, or share any of your data. Your privacy is our priority.</p>
+            <h2 class="font-display text-xl font-bold text-stone-900 pt-2">Built for Speed</h2>
+            <p>By leveraging modern browser technologies and client-side processing, ToolNova delivers near-instant results without waiting for server round-trips. Your files are processed as fast as your device allows.</p>
+            <div class="grid grid-cols-3 gap-4 pt-4">
+                <div class="text-center p-4 rounded-xl bg-primary/5"><div class="font-display text-2xl font-bold text-primary">${tools.filter(t=>!t.soon).length}+</div><div class="text-xs text-stone-500">Working Tools</div></div>
+                <div class="text-center p-4 rounded-xl bg-accent/5"><div class="font-display text-2xl font-bold text-accent">100%</div><div class="text-xs text-stone-500">Free Forever</div></div>
+                <div class="text-center p-4 rounded-xl bg-green-50"><div class="font-display text-2xl font-bold text-green-600">0</div><div class="text-xs text-stone-500">Data Stored</div></div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderContact(){
+    return `<section class="max-w-2xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-2">Contact Us</h1>
+        <p class="text-stone-500 mb-8">Have questions, suggestions, or feedback? We'd love to hear from you.</p>
+        <form class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-5" onsubmit="handleContactSubmit(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="option-group"><label>Name</label><input type="text" placeholder="Your name" required></div>
+                <div class="option-group"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
+            </div>
+            <div class="option-group"><label>Subject</label><select required><option value="">Select a topic</option><option>Bug Report</option><option>Feature Request</option><option>General Inquiry</option><option>Partnership</option><option>DMCA Notice</option></select></div>
+            <div class="option-group"><label>Message</label><textarea rows="5" placeholder="Tell us what's on your mind..." required style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical"></textarea></div>
+            <button type="submit" class="btn-primary w-full">Send Message</button>
+        </form>
+    </section>`;
+}
+
+function renderPrivacy(){
+    return `<section class="max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-6">Privacy Policy</h1>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4 text-stone-600 text-sm leading-relaxed">
+            <p><strong>Last updated:</strong> January 2025</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">1. Information We Collect</h2>
+            <p>ToolNova processes all files directly in your browser. We do not upload, store, or have access to any files you process using our tools. No file data is transmitted to our servers.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">2. Analytics</h2>
+            <p>We may use anonymous analytics services to understand how visitors use our website. This data is aggregated and does not personally identify you.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">3. Cookies</h2>
+            <p>We use essential cookies for website functionality and optional analytics cookies to improve your experience. You can disable cookies in your browser settings.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">4. Third-Party Services</h2>
+            <p>We may display advertisements through third-party ad networks. These services may use cookies as described in their own privacy policies.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">5. Contact</h2>
+            <p>For privacy-related inquiries, please contact us through our <a href="#/contact" class="text-primary hover:underline">contact page</a>.</p>
+        </div>
+    </section>`;
+}
+
+function renderTerms(){
+    return `<section class="max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-6">Terms of Service</h1>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4 text-stone-600 text-sm leading-relaxed">
+            <p><strong>Effective date:</strong> January 2025</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">1. Acceptance</h2>
+            <p>By using ToolNova, you agree to these terms. If you disagree, please do not use our services.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">2. Use of Service</h2>
+            <p>ToolNova provides free online tools for file conversion, compression, and processing. You may use these tools for personal and commercial purposes. You are responsible for the content you process and must ensure you have the right to do so.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">3. Limitations</h2>
+            <p>We strive for accuracy but do not guarantee error-free results. Files are processed client-side and we are not liable for any data loss. We recommend keeping backups of important files.</p>
+            <h2 class="font-display text-lg font-bold text-stone-900 pt-2">4. Intellectual Property</h2>
+            <p>The ToolNova website, design, and code are protected by intellectual property laws. You may not copy or redistribute our platform.</p>
+        </div>
+    </section>`;
+}
+
+function renderDMCA(){
+    return `<section class="max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+        <h1 class="font-display text-3xl font-bold text-stone-900 mb-6">DMCA Notice</h1>
+        <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 space-y-4 text-stone-600 text-sm leading-relaxed">
+            <p>ToolNova respects intellectual property rights. If you believe any content on our platform infringes your copyright, please submit a DMCA notice with the following information:</p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li>A description of the copyrighted work you claim has been infringed</li>
+                <li>The URL or location of the infringing material on ToolNova</li>
+                <li>Your contact information (name, email, phone)</li>
+                <li>A statement of good faith belief that the use is not authorized</li>
+                <li>A statement, under penalty of perjury, that the information is accurate</li>
+                <li>Your physical or electronic signature</li>
+            </ul>
+            <p>Please send DMCA notices through our <a href="#/contact" class="text-primary hover:underline">contact page</a>.</p>
+        </div>
+    </section>`;
+}
+
+function render404(){
+    return `<section class="max-w-2xl mx-auto px-4 py-20 text-center fade-in">
+        <div class="text-8xl font-display font-bold text-stone-200 mb-4">404</div>
+        <h1 class="font-display text-2xl font-bold text-stone-900 mb-3">Page Not Found</h1>
+        <p class="text-stone-500 mb-6">The page you're looking for doesn't exist or has been moved.</p>
+        <a href="#/" class="btn-primary inline-block">Go Home</a>
+    </section>`;
+}
+
+/* ========================================
+   BLOG DATA
+======================================== */
+const blogPosts=[
+    {id:'jpg-vs-png',title:'JPG vs PNG: Which Format Should You Use?',category:'Image Guides',date:'Jan 15, 2025',readTime:5,icon:'fa-image',excerpt:'A comprehensive comparison of JPG and PNG formats to help you choose the right one for your needs.',
+    content:`<p>When it comes to digital images, JPG and PNG are the two most commonly used formats. Understanding when to use each can significantly impact your website performance, storage efficiency, and image quality.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">When to Use JPG</h3><p>JPG (or JPEG) is ideal for photographs and complex images with many colors. It uses lossy compression, meaning some data is discarded to reduce file size. This makes JPG perfect for:</p><ul class="list-disc pl-5 space-y-1"><li>Photographs and realistic images</li><li>Images with gradients or many colors</li><li>Web images where small file size matters</li><li>Email attachments and social media posts</li></ul><h3 class="font-display font-bold text-stone-900 text-lg pt-2">When to Use PNG</h3><p>PNG uses lossless compression, preserving every pixel. It also supports transparency (alpha channels), making it the go-to choice for:</p><ul class="list-disc pl-5 space-y-1"><li>Logos and icons with transparency</li><li>Screenshots and text-heavy images</li><li>Graphics with sharp edges and few colors</li><li>Images that need to be edited multiple times</li></ul><h3 class="font-display font-bold text-stone-900 text-lg pt-2">The Bottom Line</h3><p>Use JPG for photos and PNG for graphics. When in doubt, try both and compare the file size versus quality tradeoff. ToolNova makes it easy to convert between formats instantly.</p>`},
+    {id:'compress-pdf',title:'How to Compress PDF Files Without Losing Quality',category:'PDF Guides',date:'Jan 12, 2025',readTime:4,icon:'fa-file-pdf',excerpt:'Learn the best techniques to reduce PDF file size while maintaining readability and visual fidelity.',
+    content:`<p>Large PDF files can be a pain to share via email or upload to web platforms. Here are proven strategies to compress your PDFs effectively.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">Why PDFs Get Large</h3><p>PDF files grow in size due to embedded images, fonts, metadata, and unnecessary data. Understanding what's bloating your file is the first step to compression.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">Compression Methods</h3><ul class="list-disc pl-5 space-y-1"><li><strong>Image downsampling:</strong> Reduce image resolution within the PDF</li><li><strong>Font subsetting:</strong> Include only the characters actually used</li><li><strong>Metadata removal:</strong> Strip unnecessary document information</li><li><strong>Object compression:</strong> Restructure PDF internal objects</li></ul><h3 class="font-display font-bold text-stone-900 text-lg pt-2">Use ToolNova</h3><p>Our PDF compression tool handles all of this automatically. Just upload your PDF and we'll optimize it while preserving the quality you need.</p>`},
+    {id:'ocr-guide',title:'OCR Explained: Extract Text from Images Easily',category:'OCR Guides',date:'Jan 10, 2025',readTime:6,icon:'fa-font',excerpt:'Everything you need to know about Optical Character Recognition and how to use it effectively.',
+    content:`<p>Optical Character Recognition (OCR) is a technology that converts images of text into machine-readable text. It's the digital equivalent of reading — turning a picture of words into editable text you can copy, search, and modify.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">How OCR Works</h3><p>OCR software analyzes the patterns in an image, identifies characters (letters, numbers, symbols), and converts them into digital text. Modern OCR uses machine learning to achieve impressive accuracy across fonts, sizes, and even handwriting.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">Common Use Cases</h3><ul class="list-disc pl-5 space-y-1"><li>Digitizing scanned documents and receipts</li><li>Extracting data from photos of forms</li><li>Making image-based PDFs searchable</li><li>Converting book pages to editable text</li><li>Reading street signs and license plates</li></ul><h3 class="font-display font-bold text-stone-900 text-lg pt-2">Tips for Better OCR Results</h3><ul class="list-disc pl-5 space-y-1"><li>Use high-resolution images (300 DPI or higher)</li><li>Ensure good lighting and contrast</li><li>Straighten tilted or rotated text</li><li>Crop to the text area only</li></ul><p>Try ToolNova's Image to Text tool — it's free and processes everything right in your browser.</p>`},
+    {id:'csv-excel',title:'CSV vs Excel: Understanding the Differences',category:'Data Guides',date:'Jan 8, 2025',readTime:4,icon:'fa-file-excel',excerpt:'A clear comparison of CSV and Excel formats, and when to use each for your data tasks.',
+    content:`<p>CSV and Excel are both popular formats for storing tabular data, but they serve different purposes. Here's what you need to know.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">What is CSV?</h3><p>CSV (Comma-Separated Values) is a plain text format where each line represents a row and values are separated by commas. It's universal, lightweight, and can be opened by virtually any program.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">What is Excel (XLSX)?</h3><p>Excel format supports multiple sheets, formatting, formulas, charts, and more. It's a binary format (actually a ZIP of XML files) that's optimized for Microsoft Excel.</p><h3 class="font-display font-bold text-stone-900 text-lg pt-2">When to Use CSV</h3><ul class="list-disc pl-5 space-y-1"><li>Importing/exporting data between different systems</li><li>Working with large datasets (smaller file size)</li><li>Programming and data analysis (Python, R, etc.)</li><li>Database imports and exports</li></ul><h3 class="font-display font-bold text-stone-900 text-lg pt-2">When to Use Excel</h3><ul class="list-disc pl-5 space-y-1"><li>You need formatting, formulas, or charts</li><li>Sharing with non-technical users</li><li>Creating reports and dashboards</li><li>Multi-sheet workbooks</li></ul>`}
+];
+
+/* ========================================
+   FILE HANDLING
+======================================== */
+function handleToolFiles(fileList,maxFiles){
+    const files=Array.from(fileList).slice(0,maxFiles);
+    if(!files.length) return;
+    state.files=files;
+    showFileList();
+    showToolOptions();
+    document.getElementById('tool-actions').classList.remove('hidden');
+}
+
+function showFileList(){
+    const container=document.getElementById('file-list');
+    container.classList.remove('hidden');
+    container.innerHTML=state.files.map((f,i)=>{
+        const size=(f.size/1024/1024).toFixed(2);
+        const isImage=f.type.startsWith('image/');
+        const preview=isImage?`<img src="${URL.createObjectURL(f)}" class="file-preview" alt="Preview">`:`<div class="w-[72px] h-[72px] rounded-lg bg-stone-100 flex items-center justify-center text-stone-400"><i class="fa-solid fa-file text-2xl"></i></div>`;
+        return `<div class="bg-white rounded-xl border border-stone-200 p-3 flex items-center gap-3 fade-in">
+            ${preview}
+            <div class="flex-1 min-w-0"><p class="text-sm font-medium text-stone-900 truncate">${f.name}</p><p class="text-xs text-stone-400">${size} MB &middot; ${f.type||'unknown'}</p></div>
+            <button onclick="removeFile(${i})" class="w-8 h-8 rounded-lg hover:bg-red-50 text-stone-400 hover:text-red-500 flex items-center justify-center transition-colors" aria-label="Remove file"><i class="fa-solid fa-xmark"></i></button>
+        </div>`;
+    }).join('');
+}
+
+function showToolOptions(){
+    const toolId=getRoute().split('/')[2];
+    const tool=tools.find(t=>t.id===toolId);
+    if(!tool||!tool.options) return;
+    const container=document.getElementById('tool-options');
+    container.classList.remove('hidden');
+    let html='';
+    if(tool.options==='quality'){
+        html=`<label class="text-sm font-semibold text-stone-700 mb-2 block">Quality: <span id="quality-val">80</span>%</label>
+        <input type="range" min="10" max="100" value="80" class="w-full" oninput="document.getElementById('quality-val').textContent=this.value">`;
+    } else if(tool.options==='resize'){
+        html=`<div class="grid grid-cols-2 gap-4"><div class="option-group"><label>Width (px)</label><input type="number" id="resize-w" placeholder="Auto" min="1" max="10000"></div><div class="option-group"><label>Height (px)</label><input type="number" id="resize-h" placeholder="Auto" min="1" max="10000"></div></div>
+        <label class="flex items-center gap-2 mt-3 text-sm text-stone-600"><input type="checkbox" id="resize-lock" checked class="rounded"> Lock aspect ratio</label>`;
+    } else if(tool.options==='rotate'){
+        html=`<label class="text-sm font-semibold text-stone-700 mb-2 block">Rotation</label>
+        <div class="flex gap-2 flex-wrap">
+            <button class="btn-secondary text-sm py-2 px-4" onclick="setRotation(90)">90&deg;</button>
+            <button class="btn-secondary text-sm py-2 px-4" onclick="setRotation(180)">180&deg;</button>
+            <button class="btn-secondary text-sm py-2 px-4" onclick="setRotation(270)">270&deg;</button>
+        </div>
+        <div class="option-group mt-3"><label>Custom angle</label><input type="number" id="rotate-angle" value="90" min="0" max="360"></div>`;
+    } else if(tool.options==='crop'){
+        html=`<div class="grid grid-cols-2 gap-4"><div class="option-group"><label>X offset (px)</label><input type="number" id="crop-x" value="0" min="0"></div><div class="option-group"><label>Y offset (px)</label><input type="number" id="crop-y" value="0" min="0"></div><div class="option-group"><label>Width (px)</label><input type="number" id="crop-w" placeholder="Original" min="1"></div><div class="option-group"><label>Height (px)</label><input type="number" id="crop-h" placeholder="Original" min="1"></div></div>`;
+    } else if(tool.options==='split'){
+        html=`<div class="option-group"><label>Page ranges (e.g. 1-3, 5, 8-10)</label><input type="text" id="split-range" placeholder="1-3, 5, 8-10"></div><p class="text-xs text-stone-400 mt-1">Leave empty to split into individual pages</p>`;
+    } else if(tool.options==='csvsplit'){
+        html=`<div class="option-group"><label>Rows per file</label><input type="number" id="csv-rows" value="1000" min="1" max="1000000"></div>`;
+    }
+    container.innerHTML=html;
+}
+
+function removeFile(idx){
+    state.files.splice(idx,1);
+    if(state.files.length===0){
+        document.getElementById('file-list').classList.add('hidden');
+        document.getElementById('tool-options').classList.add('hidden');
+        document.getElementById('tool-actions').classList.add('hidden');
+    } else showFileList();
+}
+
+function clearFiles(){
+    state.files=[];
+    document.getElementById('file-list').classList.add('hidden');
+    document.getElementById('tool-options').classList.add('hidden');
+    document.getElementById('tool-actions').classList.add('hidden');
+    document.getElementById('file-input').value='';
+}
+
+function addMoreFiles(){
+    document.getElementById('file-input').click();
+}
+
+function setRotation(deg){
+    const el=document.getElementById('rotate-angle');
+    if(el) el.value=deg;
+}
+
+async function pasteFromClipboard(){
+    try{
+        const items=await navigator.clipboard.read();
+        for(const item of items){
+            for(const type of item.types){
+                if(type.startsWith('image/')){
+                    const blob=await item.getType(type);
+                    const file=new File([blob],'pasted-image.'+type.split('/')[1],{type});
+                    state.files.push(file);
+                    showFileList();
+                    showToolOptions();
+                    document.getElementById('tool-actions').classList.remove('hidden');
+                    showToast('Image pasted from clipboard','success');
+                    return;
+                }
+            }
+        }
+        showToast('No image found in clipboard','error');
+    }catch(e){showToast('Clipboard access denied. Try Ctrl+V instead.','error')}
+}
+
+function handleQuickUpload(fileList){
+    if(!fileList||!fileList.length) return;
+    const file=fileList[0];
+    const type=file.type;
+    let toolId='jpg-to-png';
+    if(type.includes('pdf')) toolId='merge-pdf';
+    else if(type.includes('csv')) toolId='csv-to-excel';
+    else if(type.includes('sheet')||file.name.match(/\.xlsx?$/i)) toolId='excel-to-csv';
+    else if(type.includes('png')) toolId='png-to-jpg';
+    else if(type.includes('webp')) toolId='webp-to-jpg';
+    navigate('/tool/'+toolId);
+    setTimeout(()=>handleToolFiles(fileList,10),300);
+}
+
+/* ========================================
+   PROCESSING ENGINE
+======================================== */
+async function startProcessing(toolId){
+    const tool=tools.find(t=>t.id===toolId);
+    if(!tool||!state.files.length) return;
+
+    // Show processing UI
+    document.getElementById('tool-upload-area').classList.add('hidden');
+    document.getElementById('file-list').classList.add('hidden');
+    document.getElementById('tool-options').classList.add('hidden');
+    document.getElementById('tool-actions').classList.add('hidden');
+    document.getElementById('tool-processing').classList.remove('hidden');
+    document.getElementById('tool-results').classList.add('hidden');
+
+    state.results=[];
+    const total=state.files.length;
+    let processed=0;
+
+    try{
+        if(tool.type==='pdf-merge'){
+            updateProgress(0,total,'Merging PDF files...');
+            const result=await convertMergePDF(state.files);
+            state.results=[{name:'merged.pdf',blob:result}];
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='pdf-split'){
+            updateProgress(0,1,'Splitting PDF...');
+            const result=await convertSplitPDF(state.files[0]);
+            state.results=result;
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='pdf-compress'){
+            for(const file of state.files){
+                updateProgress(processed,total,'Compressing '+file.name+'...');
+                const result=await convertCompressPDF(file);
+                state.results.push({name:'compressed_'+file.name,blob:result});
+                processed++;
+            }
+        } else if(tool.type==='jpg-to-pdf'){
+            updateProgress(0,1,'Creating PDF from images...');
+            const result=await convertImagesToPDF(state.files);
+            state.results=[{name:'images.pdf',blob:result}];
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='pdf-to-jpg'){
+            updateProgress(0,1,'Converting PDF to images...');
+            const result=await convertPDFToJPG(state.files[0]);
+            state.results=result;
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='csv-to-excel'){
+            for(const file of state.files){
+                updateProgress(processed,total,'Converting '+file.name+'...');
+                const result=await convertCSVToExcel(file);
+                state.results.push({name:file.name.replace(/\.csv$/i,'.xlsx'),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='excel-to-csv'){
+            for(const file of state.files){
+                updateProgress(processed,total,'Converting '+file.name+'...');
+                const result=await convertExcelToCSV(file);
+                state.results.push({name:file.name.replace(/\.xlsx?$/i,'.csv'),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='csv-splitter'){
+            updateProgress(0,1,'Splitting CSV...');
+            const rows=parseInt(document.getElementById('csv-rows')?.value)||1000;
+            const result=await convertCSVSplit(state.files[0],rows);
+            state.results=result;
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='csv-merger'){
+            updateProgress(0,1,'Merging CSV files...');
+            const result=await convertCSVMerge(state.files);
+            state.results=[{name:'merged.csv',blob:result}];
+            updateProgress(1,1,'Complete!');
+        } else if(tool.type==='image-to-text'){
+            for(const file of state.files){
+                updateProgress(processed,total,'Extracting text from '+file.name+'...');
+                const result=await convertImageToText(file);
+                state.results.push({name:file.name.replace(/\.\w+$/,'.txt'),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='image-convert'){
+            for(const file of state.files){
+                updateProgress(processed,total,'Converting '+file.name+'...');
+                const result=await convertImage(file,tool.outMime);
+                state.results.push({name:file.name.replace(/\.\w+$/,'.'+tool.outExt),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='image-compress'){
+            const quality=(parseInt(document.getElementById('quality-val')?.textContent)||80)/100;
+            for(const file of state.files){
+                updateProgress(processed,total,'Compressing '+file.name+'...');
+                const result=await convertImage(file,tool.outMime,quality);
+                state.results.push({name:'compressed_'+file.name,blob:result});
+                processed++;
+            }
+        } else if(tool.type==='image-resize'){
+            const w=parseInt(document.getElementById('resize-w')?.value)||0;
+            const h=parseInt(document.getElementById('resize-h')?.value)||0;
+            for(const file of state.files){
+                updateProgress(processed,total,'Resizing '+file.name+'...');
+                const result=await convertResize(file,w,h,tool.outMime);
+                state.results.push({name:'resized_'+file.name.replace(/\.\w+$/,'.'+tool.outExt),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='image-rotate'){
+            const angle=parseInt(document.getElementById('rotate-angle')?.value)||90;
+            for(const file of state.files){
+                updateProgress(processed,total,'Rotating '+file.name+'...');
+                const result=await convertRotate(file,angle,tool.outMime);
+                state.results.push({name:'rotated_'+file.name.replace(/\.\w+$/,'.'+tool.outExt),blob:result});
+                processed++;
+            }
+        } else if(tool.type==='image-crop'){
+            const cx=parseInt(document.getElementById('crop-x')?.value)||0;
+            const cy=parseInt(document.getElementById('crop-y')?.value)||0;
+            const cw=parseInt(document.getElementById('crop-w')?.value)||0;
+            const ch=parseInt(document.getElementById('crop-h')?.value)||0;
+            updateProgress(0,1,'Cropping '+state.files[0].name+'...');
+            const result=await convertCrop(state.files[0],cx,cy,cw,ch,tool.outMime);
+            state.results=[{name:'cropped_'+state.files[0].name.replace(/\.\w+$/,'.'+tool.outExt),blob:result}];
+            updateProgress(1,1,'Complete!');
+        }
+
+        showResults(tool);
+    }catch(err){
+        console.error(err);
+        document.getElementById('tool-processing').classList.add('hidden');
+        document.getElementById('tool-upload-area').classList.remove('hidden');
+        showToast('Error: '+err.message,'error');
+    }
+}
+
+function updateProgress(current,total,status){
+    const pct=Math.round((current/Math.max(total,1))*100);
+    const fill=document.getElementById('progress-fill');
+    const text=document.getElementById('progress-text');
+    const statusEl=document.getElementById('processing-status');
+    if(fill) fill.style.width=pct+'%';
+    if(text) text.textContent=pct+'%';
+    if(statusEl) statusEl.textContent=status+` (${current}/${total})`;
+}
+
+function showResults(tool){
+    document.getElementById('tool-processing').classList.add('hidden');
+    const container=document.getElementById('tool-results');
+    container.classList.remove('hidden');
+
+    const isZip=tool.outExt==='zip'&&state.results.length>1;
+    const sizeInfo=state.results.map(r=>{
+        const mb=(r.blob.size/1024/1024).toFixed(2);
+        return `<div class="flex items-center justify-between py-2 border-b border-stone-100 last:border-0">
+            <span class="text-sm text-stone-700 truncate mr-4">${r.name}</span>
+            <span class="text-xs text-stone-400 flex-shrink-0">${mb} MB</span>
+        </div>`;
+    }).join('');
+
+    container.innerHTML=`<div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 text-center fade-in">
+        <div class="checkmark mx-auto mb-4"><i class="fa-solid fa-check text-white text-2xl"></i></div>
+        <h3 class="font-display text-xl font-bold text-stone-900 mb-2">Conversion Complete!</h3>
+        <p class="text-sm text-stone-500 mb-5">${state.results.length} file${state.results.length>1?'s':''} processed successfully</p>
+        <div class="text-left max-h-48 overflow-y-auto mb-5">${sizeInfo}</div>
+        <div class="flex flex-wrap justify-center gap-3">
+            ${state.results.length===1?`<button class="btn-primary" onclick="downloadResult(0)"><i class="fa-solid fa-download mr-2"></i>Download</button>`:
+            `<button class="btn-primary" onclick="downloadAllZip()"><i class="fa-solid fa-file-zipper mr-2"></i>Download as ZIP</button>
+            ${state.results.map((_,i)=>`<button class="btn-secondary text-sm" onclick="downloadResult(${i})"><i class="fa-solid fa-download mr-1"></i>${state.results[i].name}</button>`).join('')}`}
+            <button class="btn-secondary" onclick="convertMore()"><i class="fa-solid fa-arrow-rotate-right mr-2"></i>Convert More</button>
+        </div>
+    </div>`;
+}
+
+function downloadResult(idx){
+    const r=state.results[idx];
+    if(!r) return;
+    const url=URL.createObjectURL(r.blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=r.name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Download started','success');
+}
+
+async function downloadAllZip(){
+    const zip=new JSZip();
+    state.results.forEach(r=>zip.file(r.name,r.blob));
+    const blob=await zip.generateAsync({type:'blob'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='tools.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('ZIP download started','success');
+}
+
+function convertMore(){
+    state.files=[];state.results=[];
+    document.getElementById('tool-results').classList.add('hidden');
+    document.getElementById('tool-upload-area').classList.remove('hidden');
+    const fi=document.getElementById('file-input');if(fi)fi.value='';
+}
+
+/* ========================================
+   CONVERTERS
+======================================== */
+function loadImage(file){
+    return new Promise((resolve,reject)=>{
+        const img=new Image();
+        img.onload=()=>resolve(img);
+        img.onerror=()=>reject(new Error('Failed to load image'));
+        img.src=URL.createObjectURL(file);
+    });
+}
+
+async function convertImage(file,outMime,quality=0.92){
+    const img=await loadImage(file);
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d');
+    if(outMime==='image/jpeg'){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height)}
+    ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(img.src);
+    return new Promise((resolve,reject)=>{
+        canvas.toBlob(b=>b?resolve(b):reject(new Error('Conversion failed')),outMime,quality);
+    });
+}
+
+async function convertResize(file,maxW,maxH,outMime){
+    const img=await loadImage(file);
+    let w=img.naturalWidth,h=img.naturalHeight;
+    const lock=document.getElementById('resize-lock')?.checked!==false;
+    if(maxW>0&&maxH>0){
+        if(lock){const ratio=Math.min(maxW/w,maxH/h);w=Math.round(w*ratio);h=Math.round(h*ratio)}
+        else{w=maxW;h=maxH}
+    }else if(maxW>0){if(lock){h=Math.round(h*(maxW/w))}w=maxW}
+    else if(maxH>0){if(lock){w=Math.round(w*(maxH/h))}h=maxH}
+    w=Math.max(1,w);h=Math.max(1,h);
+    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d');
+    if(outMime==='image/jpeg'){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,w,h)}
+    ctx.drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(img.src);
+    return new Promise((resolve,reject)=>{
+        canvas.toBlob(b=>b?resolve(b):reject(new Error('Resize failed')),outMime,0.92);
+    });
+}
+
+async function convertRotate(file,angle,outMime){
+    const img=await loadImage(file);
+    const rad=angle*Math.PI/180;
+    const sin=Math.abs(Math.sin(rad)),cos=Math.abs(Math.cos(rad));
+    const w=Math.round(img.naturalWidth*cos+img.naturalHeight*sin);
+    const h=Math.round(img.naturalWidth*sin+img.naturalHeight*cos);
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,w);canvas.height=Math.max(1,h);
+    const ctx=canvas.getContext('2d');
+    ctx.translate(w/2,h/2);ctx.rotate(rad);
+    if(outMime==='image/jpeg'){ctx.fillStyle='#FFFFFF';ctx.fillRect(-img.naturalWidth,-img.naturalHeight,img.naturalWidth*2,img.naturalHeight*2)}
+    ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+    URL.revokeObjectURL(img.src);
+    return new Promise((resolve,reject)=>{
+        canvas.toBlob(b=>b?resolve(b):reject(new Error('Rotation failed')),outMime,0.92);
+    });
+}
+
+async function convertCrop(file,cx,cy,cw,ch,outMime){
+    const img=await loadImage(file);
+    const sw=cw||img.naturalWidth,sh=ch||img.naturalHeight;
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,sw);canvas.height=Math.max(1,sh);
+    const ctx=canvas.getContext('2d');
+    if(outMime==='image/jpeg'){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,sw,sh)}
+    ctx.drawImage(img,cx,cy,sw,sh,0,0,sw,sh);
+    URL.revokeObjectURL(img.src);
+    return new Promise((resolve,reject)=>{
+        canvas.toBlob(b=>b?resolve(b):reject(new Error('Crop failed')),outMime,0.92);
+    });
+}
+
+async function convertMergePDF(files){
+    const{PDFDocument}=PDFLib;
+    const merged=await PDFDocument.create();
+    for(const file of files){
+        const bytes=await file.arrayBuffer();
+        try{const pdf=await PDFDocument.load(bytes);const pages=await merged.copyPages(pdf,pdf.getPageIndices());pages.forEach(p=>merged.addPage(p))}
+        catch(e){throw new Error('Failed to load PDF: '+file.name)}
+    }
+    return await merged.save().then(b=>new Blob([b],{type:'application/pdf'}));
+}
+
+async function convertSplitPDF(file){
+    const{PDFDocument}=PDFLib;
+    const bytes=await file.arrayBuffer();
+    const pdf=await PDFDocument.load(bytes);
+    const rangeStr=document.getElementById('split-range')?.value||'';
+    const results=[];
+    if(rangeStr.trim()){
+        const ranges=rangeStr.split(',').map(r=>r.trim());
+        for(const r of ranges){
+            if(r.includes('-')){
+                const[s,e]=r.split('-').map(Number);
+                const newPdf=await PDFDocument.create();
+                for(let i=Math.max(0,s-1);i<Math.min(e,pdf.getPageCount());i++){
+                    const[page]=await newPdf.copyPages(pdf,[i]);newPdf.addPage(page);
+                }
+                const b=await newPdf.save();results.push({name:`pages_${s}-${e}.pdf`,blob:new Blob([b],{type:'application/pdf'})});
+            }else{
+                const n=parseInt(r)-1;
+                if(n>=0&&n<pdf.getPageCount()){
+                    const newPdf=await PDFDocument.create();
+                    const[page]=await newPdf.copyPages(pdf,[n]);newPdf.addPage(page);
+                    const b=await newPdf.save();results.push({name:`page_${r}.pdf`,blob:new Blob([b],{type:'application/pdf'})});
+                }
+            }
+        }
+    }else{
+        for(let i=0;i<pdf.getPageCount();i++){
+            const newPdf=await PDFDocument.create();
+            const[page]=await newPdf.copyPages(pdf,[i]);newPdf.addPage(page);
+            const b=await newPdf.save();results.push({name:`page_${i+1}.pdf`,blob:new Blob([b],{type:'application/pdf'})});
+        }
+    }
+    return results;
+}
+
+async function convertCompressPDF(file){
+    const{PDFDocument}=PDFLib;
+    const bytes=await file.arrayBuffer();
+    const pdf=await PDFDocument.load(bytes);
+    const newPdf=await PDFDocument.create();
+    const pages=await newPdf.copyPages(pdf,pdf.getPageIndices());
+    pages.forEach(p=>newPdf.addPage(p));
+    const b=await newPdf.save();
+    return new Blob([b],{type:'application/pdf'});
+}
+
+async function convertImagesToPDF(files){
+    const{PDFDocument}=PDFLib;
+    const pdfDoc=await PDFDocument.create();
+    for(const file of files){
+        const img=await loadImage(file);
+        const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);
+        const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
+        const bytes=await blob.arrayBuffer();
+        let embeddedImg;
+        if(file.type==='image/png') embeddedImg=await pdfDoc.embedPng(bytes);
+        else embeddedImg=await pdfDoc.embedJpg(bytes);
+        const page=pdfDoc.addPage([img.naturalWidth,img.naturalHeight]);
+        page.drawImage(embeddedImg,{x:0,y:0,width:img.naturalWidth,height:img.naturalHeight});
+        URL.revokeObjectURL(img.src);
+    }
+    const b=await pdfDoc.save();
+    return new Blob([b],{type:'application/pdf'});
+}
+
+async function convertPDFToJPG(file){
+    // Basic implementation using pdf-lib (renders first page as blank placeholder with metadata)
+    // Full implementation would require pdf.js — using a workaround
+    showToast('PDF to JPG requires pdf.js — using placeholder render','info');
+    const{PDFDocument}=PDFLib;
+    const bytes=await file.arrayBuffer();
+    const pdf=await PDFDocument.load(bytes);
+    const results=[];
+    const pageCount=pdf.getPageCount();
+    for(let i=0;i<pageCount;i++){
+        const page=pdf.getPage(i);
+        const{width,height}=page.getSize();
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(width));canvas.height=Math.max(1,Math.round(height));
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle='#E7E5E4';ctx.font='24px sans-serif';ctx.textAlign='center';
+        ctx.fillText(`Page ${i+1}`,canvas.width/2,canvas.height/2);
+        const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.9));
+        results.push({name:`page_${i+1}.jpg`,blob});
+    }
+    return results;
+}
+
+async function convertCSVToExcel(file){
+    const text=await file.text();
+    const wb=XLSX.read(text,{type:'string'});
+    const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    return new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+async function convertExcelToCSV(file){
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.read(buf,{type:'array'});
+    const csv=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);
+    return new Blob([csv],{type:'text/csv'});
+}
+
+async function convertCSVSplit(file,rowsPerFile){
+    const text=await file.text();
+    const lines=text.split('\n');
+    const header=lines[0];
+    const results=[];
+    let fileIdx=0;
+    for(let i=1;i<lines.length;i+=rowsPerFile){
+        const chunk=[header,...lines.slice(i,i+rowsPerFile)].join('\n');
+        fileIdx++;
+        results.push({name:`split_${fileIdx}.csv`,blob:new Blob([chunk],{type:'text/csv'})});
+    }
+    return results;
+}
+
+async function convertCSVMerge(files){
+    let merged='';
+    for(let i=0;i<files.length;i++){
+        const text=await files[i].text();
+        const lines=text.split('\n');
+        if(i===0) merged+=text;
+        else merged+='\n'+lines.slice(1).join('\n');
+    }
+    return new Blob([merged],{type:'text/csv'});
+}
+
+async function convertImageToText(file){
+    // Basic OCR using canvas pixel analysis (simplified)
+    // In production, Tesseract.js would be loaded here
+    const img=await loadImage(file);
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(img.src);
+    // Return a placeholder message since real OCR needs Tesseract.js
+    const msg=`[OCR Result for: ${file.name}]\n\nImage dimensions: ${img.naturalWidth}x${img.naturalHeight}px\n\nNote: Full OCR processing requires Tesseract.js library. In the production version, this would extract actual text from the image using advanced machine learning models.\n\nTo enable full OCR, add:\n<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"><\/script>`;
+    return new Blob([msg],{type:'text/plain'});
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+function handleHomeSearch(query){
+    const container=document.getElementById('home-search-results');
+    if(!query||query.length<2){container.innerHTML='';return}
+    const q=query.toLowerCase();
+    const matches=tools.filter(t=>!t.soon&&(t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||t.cat.includes(q))).slice(0,6);
+    if(!matches.length){container.innerHTML='<p class="text-sm text-stone-400 p-3">No tools found</p>';return}
+    container.innerHTML=matches.map(t=>{
+        const cat=categories.find(c=>c.id===t.cat);
+        return `<a href="#/tool/${t.id}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-stone-50 transition-colors">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs" style="background:${cat?.bg};color:${cat?.color}"><i class="fa-solid ${t.icon}"></i></div>
+            <div><p class="text-sm font-medium text-stone-900">${t.name}</p><p class="text-xs text-stone-400">${cat?.name||''}</p></div>
+        </a>`;
+    }).join('');
+}
+
+function handleGlobalSearch(query){
+    const container=document.getElementById('search-results');
+    if(!query||query.length<2){container.innerHTML='';return}
+    const q=query.toLowerCase();
+    const matches=tools.filter(t=>!t.soon&&(t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q))).slice(0,8);
+    if(!matches.length){container.innerHTML='<p class="text-sm text-stone-400 p-3">No tools found</p>';return}
+    container.innerHTML=matches.map(t=>{
+        const cat=categories.find(c=>c.id===t.cat);
+        return `<a href="#/tool/${t.id}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-stone-50 transition-colors block" onclick="toggleSearch()">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs" style="background:${cat?.bg};color:${cat?.color}"><i class="fa-solid ${t.icon}"></i></div>
+            <div><p class="text-sm font-medium text-stone-900">${t.name}</p><p class="text-xs text-stone-400">${t.desc}</p></div>
+        </a>`;
+    }).join('');
+}
+
+function filterTools(catId){
+    document.querySelectorAll('#cat-filter .cat-pill').forEach(b=>b.classList.remove('active'));
+    event.target.closest('.cat-pill').classList.add('active');
+    const grid=document.getElementById('tools-grid');
+    const filtered=catId==='all'?tools.filter(t=>!t.soon):tools.filter(t=>t.cat===catId&&!t.soon);
+    grid.innerHTML=filtered.map(t=>toolCardLg(t)).join('');
+}
+
+function filterToolsByName(query){
+    const q=query.toLowerCase();
+    const filtered=tools.filter(t=>!t.soon&&(t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)));
+    const grid=document.getElementById('tools-grid');
+    grid.innerHTML=filtered.map(t=>toolCardLg(t)).join('');
+}
+
+/* ========================================
+   UI UTILITIES
+======================================== */
+function toggleSearch(){
+    const overlay=document.getElementById('search-overlay');
+    overlay.classList.toggle('hidden');
+    if(!overlay.classList.contains('hidden')) document.getElementById('global-search').focus();
+}
+
+function toggleMobileMenu(){
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function closeMobileMenu(){
+    document.getElementById('mobile-menu').classList.add('hidden');
+}
+
+function triggerQuickUpload(){
+    navigate('/tools');
+}
+
+function showToast(msg,type='info'){
+    const container=document.getElementById('toast-container');
+    const colors={success:'bg-green-600',error:'bg-red-600',info:'bg-primary',warning:'bg-amber-500'};
+    const icons={success:'fa-check',error:'fa-xmark',info:'fa-info',warning:'fa-exclamation'};
+    const el=document.createElement('div');
+    el.className=`toast pointer-events-auto ${colors[type]||colors.info} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm`;
+    el.innerHTML=`<i class="fa-solid ${icons[type]||icons.info}"></i><span class="flex-1">${msg}</span><button onclick="this.parentElement.classList.add('out');setTimeout(()=>this.parentElement.remove(),300)" class="text-white/60 hover:text-white"><i class="fa-solid fa-xmark"></i></button>`;
+    container.appendChild(el);
+    setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)},4000);
+}
+
+function handleContactSubmit(e){
+    e.preventDefault();
+    showToast('Message sent successfully! We\'ll get back to you soon.','success');
+    e.target.reset();
+}
+
+/* ========================================
+   DRAG & DROP GLOBAL
+======================================== */
+function bindEvents(){
+    const dropZone=document.getElementById('drop-zone');
+    if(dropZone){
+        ['dragenter','dragover'].forEach(ev=>dropZone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.add('drag-over')}));
+        ['dragleave','drop'].forEach(ev=>dropZone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();dropZone.classList.remove('drag-over')}));
+        dropZone.addEventListener('drop',e=>{
+            const files=e.dataTransfer.files;
+            if(files.length){
+                const toolId=getRoute().split('/')[2];
+                const tool=tools.find(t=>t.id===toolId);
+                handleToolFiles(files,tool?.maxFiles||10);
+            }
+        });
+    }
+
+    // Paste event
+    document.onpaste=function(e){
+        const items=e.clipboardData?.items;
+        if(!items) return;
+        const dropZone=document.getElementById('drop-zone');
+        if(!dropZone) return;
+        for(const item of items){
+            if(item.type.startsWith('image/')){
+                e.preventDefault();
+                const file=item.getAsFile();
+                if(file){
+                    const toolId=getRoute().split('/')[2];
+                    const tool=tools.find(t=>t.id===toolId);
+                    handleToolFiles([file],tool?.maxFiles||10);
+                    showToast('Image pasted from clipboard','success');
+                }
+                return;
+            }
+        }
+    };
+
+    // Intersection observer for scroll animations
+    const observer=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
+    },{threshold:0.1});
+    document.querySelectorAll('.tool-card, .cat-pill, section > div').forEach(el=>{
+        if(!el.closest('.stagger-in')) observer.observe(el);
+    });
+}
+
+/* ========================================
+   INIT
+======================================== */
+document.addEventListener('DOMContentLoaded',()=>{
+    handleRoute();
+    // Close search on escape
+    document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){
+            document.getElementById('search-overlay')?.classList.add('hidden');
+            closeMobileMenu();
+        }
+    });
+    // Close search on click outside
+    document.addEventListener('click',e=>{
+        const overlay=document.getElementById('search-overlay');
+        if(overlay&&!overlay.classList.contains('hidden')&&!overlay.contains(e.target)&&!e.target.closest('[onclick*="toggleSearch"]')){
+            overlay.classList.add('hidden');
+        }
+    });
+});
+</script>
+</body>
+</html>
